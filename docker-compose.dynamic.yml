@@ -1,0 +1,128 @@
+version: '3.8'
+
+services:
+  dashboard:
+    image: nginx:alpine
+    container_name: p2p-dashboard
+    volumes:
+      - ./dashboard:/usr/share/nginx/html
+    ports:
+      - "8080:80"
+    networks:
+      - p2p-network
+
+  node1:
+    build: .
+    container_name: p2p-node-1
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3000
+      - NODE_ID=node1
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node1:3000
+      - SEED_PEERS=
+    ports:
+      - "3000:3000"
+    networks:
+      - p2p-network
+
+  node2:
+    build: .
+    container_name: p2p-node-2
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3001
+      - NODE_ID=node2
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node2:3001
+      - SEED_PEERS=http://node1:3000,http://node1:3000
+    ports:
+      - "3001:3001"
+    networks:
+      - p2p-network
+
+  node3:
+    build: .
+    container_name: p2p-node-3
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3002
+      - NODE_ID=node3
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node3:3002
+      - SEED_PEERS=http://node1:3000,http://node2:3001
+    ports:
+      - "3002:3002"
+    networks:
+      - p2p-network
+
+  node4:
+    build: .
+    container_name: p2p-node-4
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3003
+      - NODE_ID=node4
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node4:3003
+      - SEED_PEERS=http://node1:3000,http://node3:3002
+    ports:
+      - "3003:3003"
+    networks:
+      - p2p-network
+
+  node5:
+    build: .
+    container_name: p2p-node-5
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3004
+      - NODE_ID=node5
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node5:3004
+      - SEED_PEERS=http://node1:3000,http://node4:3003
+    ports:
+      - "3004:3004"
+    networks:
+      - p2p-network
+
+  node6:
+    build: .
+    container_name: p2p-node-6
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3005
+      - NODE_ID=node6
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node6:3005
+      - SEED_PEERS=http://node1:3000,http://node5:3004
+    ports:
+      - "3005:3005"
+    networks:
+      - p2p-network
+
+  node7:
+    build: .
+    container_name: p2p-node-7
+    volumes:
+      - ./src:/app/src
+    environment:
+      - PORT=3006
+      - NODE_ID=node7
+      - SHARED_SECRET=my-secret-token
+      - EXTERNAL_URL=http://node7:3006
+      - SEED_PEERS=http://node1:3000,http://node6:3005
+    ports:
+      - "3006:3006"
+    networks:
+      - p2p-network
+
+networks:
+  p2p-network:
+    driver: bridge

@@ -1,0 +1,7 @@
+
+> decentralized-p2p@1.0.0 start
+> node src/index.js
+
+[2026-02-08T15:15:41.350Z] [node3] [INFO] Node running on port 3002
+[2026-02-08T15:15:41.352Z] [node3] [INFO] Peer added: http://localhost:3000
+[2026-02-08T15:15:41.352Z] [node3] [INFO] Peer added: http://localhost:3001
